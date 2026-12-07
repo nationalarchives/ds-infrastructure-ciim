@@ -3,3 +3,4 @@ resources:
   - kongplugin.yml
   - kongcontroller.yml
   - rewriteplugin.yml
+  - ohos-kic35-rbac.yaml

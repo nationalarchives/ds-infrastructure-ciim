@@ -469,6 +469,7 @@ metadata:
   name: kong-admin-tna-ohos
   namespace: tna-ohos
 spec:
+  publishNotReadyAddresses: true
   clusterIP: None
   ports:
     - name: admin
@@ -541,6 +542,8 @@ spec:
         - env:
             - name: CONTROLLER_KONG_ADMIN_SVC
               value: tna-ohos/kong-admin-tna-ohos
+            - name: CONTROLLER_KONG_ADMIN_SVC_PORT_NAMES
+              value: admin
             - name: CONTROLLER_KONG_ADMIN_TLS_SKIP_VERIFY
               value: "true"
             - name: CONTROLLER_PUBLISH_SERVICE
@@ -561,7 +564,7 @@ spec:
                   fieldPath: metadata.namespace
           args:
             - --ingress-class=tna-ohos
-          image: kong/kubernetes-ingress-controller:2.9.0
+          image: kong/kubernetes-ingress-controller:3.5.14
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -662,7 +665,7 @@ spec:
               value: /dev/stderr
             - name: KONG_ROUTER_FLAVOR
               value: traditional
-          image: kong:3.2
+          image: kong:3.9.5
           lifecycle:
             preStop:
               exec:
@@ -694,7 +697,7 @@ spec:
           readinessProbe:
             failureThreshold: 3
             httpGet:
-              path: /status
+              path: /status/ready
               port: 8100
               scheme: HTTP
             initialDelaySeconds: 10
